@@ -1,55 +1,56 @@
 {
-  "app": {
-    "signingConfigs": [
+  app: {
+    signingConfigs: [
       {
-        "name": "default",
-        "type": "HarmonyOS",
-        "material": {
-          "certpath": "C:\\Users\\Root\\.ohos\\config\\default_easy-authenticator_QcLTjq--FRrssi-AxnDayORtApbcK9NkLqxkT6PAb3s=.cer",
-          "storePassword": "0000001A130C401CAEACF683356B4DF1911196DA33F209C2D12C021877869771C9F91DFA1527F258A76E",
-          "keyAlias": "debugKey",
-          "keyPassword": "0000001ADB8435CBD231E8C449D5953E675F67A876E29ABF7DDAD999AAA12F4B8E1969642BC7D9D300A7",
-          "profile": "C:\\Users\\Root\\.ohos\\config\\default_easy-authenticator_QcLTjq--FRrssi-AxnDayORtApbcK9NkLqxkT6PAb3s=.p7b",
-          "signAlg": "SHA256withECDSA",
-          "storeFile": "C:\\Users\\Root\\.ohos\\config\\default_easy-authenticator_QcLTjq--FRrssi-AxnDayORtApbcK9NkLqxkT6PAb3s=.p12"
-        }
-      }
+        name: 'default',
+        type: 'HarmonyOS',
+        material: {
+          certpath: 'C:\\Users\\Root\\.ohos\\config\\default_easy-authenticator_q8rkJWdcdIpmI5QSXdMnwmFuA1UbPjak8uKpWKqw=.cer',
+          keyAlias: 'debugKey',
+          keyPassword: '0000001b07fcd1839ab5cbea0daf29afd3583a48aac98e36074b4d79fbb6f74fd531d3a6a2f8f5f70e5ab9',
+          profile: 'C:\\Users\\Root\\.ohos\\config\\default_easy-authenticator_q8rkJWdcdIpmI5QSXdMnwmFuA1UbPjak8uKpWKqw=.p7b',
+          signAlg: 'SHA256withECDSA',
+          storeFile: 'C:\\Users\\Root\\.ohos\\config\\default_easy-authenticator_q8rkJWdcdIpmI5QSXdMnwmFuA1UbPjak8uKpWKqw=.p12',
+          storePassword: '0000001b07fcd1839ab5cbea0daf29afd3583a48aac98e36074b4d79fbb6f74fd531d3a6a2f8f5f70e5ab9',
+        },
+      },
     ],
-    "products": [
+    products: [
       {
-        "name": "default",
-        "signingConfig": "default",
-        "compatibleSdkVersion": "5.0.1(13)",
-        "runtimeOS": "HarmonyOS",
-        "buildOption": {
-          "strictMode": {
-            "caseSensitiveCheck": true,
-            "useNormalizedOHMUrl": true
-          }
-        }
-      }
+        name: 'default',
+        signingConfig: 'default',
+        targetSdkVersion: '26.0.0',
+        compatibleSdkVersion: '26.0.0',
+        runtimeOS: 'HarmonyOS',
+        buildOption: {
+          strictMode: {
+            caseSensitiveCheck: true,
+            useNormalizedOHMUrl: true,
+          },
+        },
+      },
     ],
-    "buildModeSet": [
+    buildModeSet: [
       {
-        "name": "debug"
+        name: 'debug',
       },
       {
-        "name": "release"
-      }
-    ]
+        name: 'release',
+      },
+    ],
   },
-  "modules": [
+  modules: [
     {
-      "name": "entry",
-      "srcPath": "./entry",
-      "targets": [
+      name: 'entry',
+      srcPath: './entry',
+      targets: [
         {
-          "name": "default",
-          "applyToProducts": [
-            "default"
-          ]
-        }
-      ]
-    }
-  ]
+          name: 'default',
+          applyToProducts: [
+            'default',
+          ],
+        },
+      ],
+    },
+  ],
 }
