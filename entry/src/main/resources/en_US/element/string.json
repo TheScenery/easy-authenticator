@@ -15,6 +15,26 @@
     {
       "name": "empty_tip",
       "value": "Please use the '+' button to add account"
+    },
+    {
+      "name": "app_subtitle",
+      "value": "EASY AUTHENTICATOR"
+    },
+    {
+      "name": "empty_title",
+      "value": "No accounts yet"
+    },
+    {
+      "name": "empty_sub",
+      "value": "Tap “+” in the top right to scan a QR code\nand add your first account"
+    },
+    {
+      "name": "delete",
+      "value": "Delete"
+    },
+    {
+      "name": "swipe_hint",
+      "value": "Swipe left on a card to delete"
     }
   ]
 }

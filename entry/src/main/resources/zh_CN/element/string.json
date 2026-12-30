@@ -15,6 +15,26 @@
     {
       "name": "empty_tip",
       "value": "使用右上角\"+\"添加账户"
+    },
+    {
+      "name": "app_subtitle",
+      "value": "EASY AUTHENTICATOR"
+    },
+    {
+      "name": "empty_title",
+      "value": "还没有账户"
+    },
+    {
+      "name": "empty_sub",
+      "value": "点击右上角 “+” 扫描二维码\n添加你的第一个验证账户"
+    },
+    {
+      "name": "delete",
+      "value": "删除"
+    },
+    {
+      "name": "swipe_hint",
+      "value": "左滑卡片可删除账户"
     }
   ]
 }

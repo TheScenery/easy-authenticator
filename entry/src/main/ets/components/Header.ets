@@ -36,29 +36,50 @@ export struct Header {
   build() {
     Row() {
       Column() {
-        Text($r("app.string.EntryAbility_label")).fontSize(24).fontWeight(FontWeight.Bold)
+        Text($r("app.string.EntryAbility_label"))
+          .fontSize(30)
+          .fontWeight(FontWeight.Bold)
+          .fontColor($r('app.color.text_primary'))
+          .letterSpacing(-0.5)
+        Text($r("app.string.app_subtitle"))
+          .fontSize(12)
+          .fontWeight(FontWeight.Medium)
+          .fontColor($r('app.color.text_secondary'))
+          .letterSpacing(1.4)
+          .margin({ top: 5 })
       }
+      .alignItems(HorizontalAlign.Start)
 
-      Column() {
-        Button() {
-          SymbolGlyph($r('sys.symbol.plus')).fontSize(24).aspectRatio(1)
-        }.padding(2).backgroundColor($r('sys.color.comp_background_tertiary')).onClick(this.scanCode.bind(this))
+      Button() {
+        SymbolGlyph($r('sys.symbol.plus'))
+          .fontSize(22)
+          .fontColor([Color.White])
       }
+      .width(46)
+      .height(46)
+      .padding(0)
+      .borderRadius(23)
+      .backgroundColor(Color.Transparent)
+      .linearGradient({
+        angle: 135,
+        colors: [['#3B82F6', 0], ['#6366F1', 1]]
+      })
+      .shadow({
+        radius: 18,
+        color: '#4D3B82F6',
+        offsetX: 0,
+        offsetY: 6
+      })
+      .onClick(this.scanCode.bind(this))
     }
     .width("100%")
     .justifyContent(FlexAlign.SpaceBetween)
+    .alignItems(VerticalAlign.Center)
     .padding({
-      left: 16,
-      right: 16,
-      bottom: 12,
-      top: 12
-    })
-    .border({
-      width: { bottom: 2 },
-      color: $r('sys.color.comp_background_tertiary'),
-      style: {
-        bottom: BorderStyle.Solid,
-      }
+      left: 22,
+      right: 22,
+      top: 8,
+      bottom: 20
     })
   }
 }

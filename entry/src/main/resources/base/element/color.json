@@ -3,6 +3,82 @@
     {
       "name": "start_window_background",
       "value": "#0A59F7"
+    },
+    {
+      "name": "page_bg_top",
+      "value": "#F6F8FC"
+    },
+    {
+      "name": "page_bg_bottom",
+      "value": "#EEF2F8"
+    },
+    {
+      "name": "card_bg",
+      "value": "#FFFFFF"
+    },
+    {
+      "name": "card_border",
+      "value": "#E6ECF5"
+    },
+    {
+      "name": "card_shadow",
+      "value": "#1A2A4169"
+    },
+    {
+      "name": "text_primary",
+      "value": "#131A25"
+    },
+    {
+      "name": "text_secondary",
+      "value": "#8B97A9"
+    },
+    {
+      "name": "text_emphasize",
+      "value": "#14213A"
+    },
+    {
+      "name": "text_muted",
+      "value": "#9AA6B8"
+    },
+    {
+      "name": "track_bg",
+      "value": "#EDF1F7"
+    },
+    {
+      "name": "brand_blue",
+      "value": "#3B82F6"
+    },
+    {
+      "name": "brand_indigo",
+      "value": "#6366F1"
+    },
+    {
+      "name": "warn_orange",
+      "value": "#F97316"
+    },
+    {
+      "name": "ring_track",
+      "value": "#DCE8FD"
+    },
+    {
+      "name": "ring_track_warn",
+      "value": "#FDE6D4"
+    },
+    {
+      "name": "empty_icon_bg",
+      "value": "#E8EEFF"
+    },
+    {
+      "name": "empty_icon_border",
+      "value": "#D8E3FF"
+    },
+    {
+      "name": "delete_red",
+      "value": "#EF4444"
+    },
+    {
+      "name": "on_brand",
+      "value": "#FFFFFF"
     }
   ]
 }
