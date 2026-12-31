@@ -6,6 +6,7 @@ import { parseUrl } from "../otp/util";
 @ComponentV2
 export struct Header {
   @Event addNew?: (config: OtpConfig) => void
+  @Local scanning: boolean = false
 
   processScanResult(value: string) {
     if (this.addNew) {
@@ -17,6 +18,12 @@ export struct Header {
   }
 
   async scanCode() {
+    if (this.scanning) {
+      return;
+    }
+    // Give immediate visual feedback on the frame after the click so click
+    // response is not blocked by ScanKit page startup.
+    this.scanning = true;
     let options: scanBarcode.ScanOptions = {
       scanTypes: [scanCore.ScanType.QR_CODE],
       enableMultiMode: true,
@@ -30,6 +37,8 @@ export struct Header {
     } catch (error) {
       hilog.error(0x0001, '[Scan CPSample]',
         `Failed to start the scanning service. Code:${error.code}, message: ${error.message}`);
+    } finally {
+      this.scanning = false;
     }
   }
 
@@ -70,6 +79,10 @@ export struct Header {
         offsetX: 0,
         offsetY: 6
       })
+      .opacity(this.scanning ? 0.7 : 1)
+      .scale({ x: this.scanning ? 0.94 : 1, y: this.scanning ? 0.94 : 1 })
+      .animation({ duration: 100, curve: Curve.EaseOut })
+      .stateEffect(true)
       .onClick(this.scanCode.bind(this))
     }
     .width("100%")

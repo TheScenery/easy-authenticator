@@ -87,31 +87,45 @@ const base32tohex = (base32: string): string => {
 }
 
 
-export const getCode = (time: number) => {
-  const config = getConfig();
-  const epoch = Math.round(time / 1000)
-  let counter = Math.floor(epoch / config.period);
+const computeCode = (config: OtpConfig, counter: number): string => {
   const hmac = getHash(leftpad(counter.toString(16), 16, "0"), config.algorithm, base32tohex(config.secret))
   const offset = hex2dec(hmac.substring(hmac.length - 1));
-
-  let otp =
+  const otp =
     (hex2dec(hmac.substr(offset * 2, 8)) & hex2dec("7fffffff")) + "";
-
   return otp.substring(otp.length - 6);
 }
 
+export const getCode = (time: number) => {
+  const config = getConfig();
+  const epoch = Math.floor(time / 1000);
+  const counter = Math.floor(epoch / config.period);
+  return computeCode(config, counter);
+}
+
+interface OtpCacheEntry {
+  counter: number;
+  code: string;
+}
+
+// HMAC is expensive and the code only changes once per time step, so cache
+// the generated code per config/counter. The 1s UI countdown no longer triggers
+// synchronous crypto work on the main thread every second.
+const otpCache: Map<string, OtpCacheEntry> = new Map();
+
 export const generate = (config: OtpConfig, time: number): OtpResult => {
-  const epoch = Math.round(time / 1000)
-  let counter = Math.floor(epoch / config.period);
-  const hmac = getHash(leftpad(counter.toString(16), 16, "0"), config.algorithm, base32tohex(config.secret))
-  const offset = hex2dec(hmac.substring(hmac.length - 1));
-
-  let otp =
-    (hex2dec(hmac.substr(offset * 2, 8)) & hex2dec("7fffffff")) + "";
-
-  const code = otp.substring(otp.length - 6);
+  const epoch = Math.floor(time / 1000);
+  const counter = Math.floor(epoch / config.period);
+  const cacheKey = `${config.algorithm}:${config.secret}:${config.period}:${config.digits}`;
+  let entry = otpCache.get(cacheKey);
+  if (!entry || entry.counter !== counter) {
+    if (otpCache.size > 256) {
+      otpCache.clear();
+    }
+    entry = { counter, code: computeCode(config, counter) };
+    otpCache.set(cacheKey, entry);
+  }
   return {
-    code,
+    code: entry.code,
     total: config.period,
     current: epoch % config.period,
   }

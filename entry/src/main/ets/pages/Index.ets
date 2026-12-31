@@ -2,7 +2,7 @@ import { Header } from '../components/Header';
 import { PasswordItem } from '../components/PasswordItem';
 import { OtpConfig } from '../otp/type';
 import { hilog } from '@kit.PerformanceAnalysisKit';
-import { addConfig, deleteConfig, getConfigs } from '../datamodule/datamodule';
+import { addConfig, deleteConfig as removeConfig, getConfigs } from '../datamodule/datamodule';
 
 @Entry
 @ComponentV2
@@ -11,13 +11,19 @@ struct Index {
   @Local time: number = Date.now();
   @Local configs: OtpConfig[] = []
 
-  render(): void {
-    hilog.info(0x0001, '[Easy authenticator]', `regenerate otp`)
-    this.time = Date.now();
+  tick(): void {
+    const now = Math.floor(Date.now() / 1000) * 1000;
+    if (now !== this.time) {
+      this.time = now;
+    }
   }
 
   async loadConfigs() {
-    this.configs = await getConfigs();
+    try {
+      this.configs = await getConfigs();
+    } catch (error) {
+      hilog.error(0x0001, '[Easy authenticator]', `Failed to load configs: ${JSON.stringify(error)}`);
+    }
   }
 
   aboutToAppear(): void {
@@ -25,27 +31,43 @@ struct Index {
   }
 
   onPageShow(): void {
-    this.render();
+    this.tick();
+    if (this.intervalId !== null) {
+      clearInterval(this.intervalId);
+      this.intervalId = null;
+    }
     this.intervalId = setInterval(() => {
-      this.render();
+      this.tick();
     }, 1000)
   }
 
   onPageHide(): void {
     if (this.intervalId !== null) {
-      clearInterval(this.intervalId)
+      clearInterval(this.intervalId);
+      this.intervalId = null;
     }
   }
 
-  async deleteConfig(config: OtpConfig) {
-    await deleteConfig(config);
-    this.loadConfigs();
+  deleteConfig(config: OtpConfig) {
+    // Update the list optimistically so the delete click responds immediately;
+    // persistence happens in the background.
+    this.configs = this.configs.filter((item: OtpConfig) => item.secret !== config.secret);
+    removeConfig(config).catch((error: Error) => {
+      hilog.error(0x0001, '[Easy authenticator]', `Failed to delete config: ${JSON.stringify(error)}`);
+      this.loadConfigs();
+    });
   }
 
   async addNew(config: OtpConfig) {
-    this.configs.push(config);
-    await addConfig(config);
-    this.loadConfigs();
+    const next = this.configs.slice();
+    next.push(config);
+    this.configs = next;
+    try {
+      await addConfig(config);
+    } catch (error) {
+      hilog.error(0x0001, '[Easy authenticator]', `Failed to save config: ${JSON.stringify(error)}`);
+      this.loadConfigs();
+    }
   }
 
   @Builder

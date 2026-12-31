@@ -9,11 +9,19 @@ export class DataManager {
   private storeId: string = 'config_store'
   private kvManager: distributedKVStore.KVManager | null = null;
   private kvStore: distributedKVStore.SingleKVStore | null = null;
+  private initPromise: Promise<void> | null = null;
 
-  public async init(context: common.UIAbilityContext) {
+  public init(context: common.UIAbilityContext): Promise<void> {
+    if (!this.initPromise) {
+      this.initPromise = this.doInit(context);
+    }
+    return this.initPromise;
+  }
+
+  private async doInit(context: common.UIAbilityContext): Promise<void> {
     const kvManagerConfig: distributedKVStore.KVManagerConfig = {
       context: context,
-      bundleName: 'io.github.thescenery.easyauthenticator'
+      bundleName: 'io.github.thescenery.easyotp'
     };
     try {
       // 创建KVManager实例
@@ -27,6 +35,16 @@ export class DataManager {
     await this.initKvStore();
   }
 
+  private async ensureReady(): Promise<distributedKVStore.SingleKVStore> {
+    if (this.initPromise) {
+      await this.initPromise;
+    }
+    if (!this.kvStore) {
+      throw new Error("kvStore not initalized");
+    }
+    return this.kvStore;
+  }
+
   public static getInstance() {
     if (!DataManager.instance) {
       DataManager.instance = new DataManager();
@@ -35,26 +53,20 @@ export class DataManager {
   }
 
   public async getAll() {
-    if (!this.kvStore) {
-      throw new Error("kvStore not initalized")
-    }
-    const entries = await this.kvStore.getEntries(KEY_PREFIX);
+    const store = await this.ensureReady();
+    const entries = await store.getEntries(KEY_PREFIX);
     return entries.map((entry) => entry.value.type === distributedKVStore.ValueType.STRING ?
       entry.value.value as string : "")
   }
 
   public async put(key: string, value: string) {
-    if (!this.kvStore) {
-      throw new Error("kvStore not initalized");
-    }
-    return this.kvStore.put(this.formatKey(key), value);
+    const store = await this.ensureReady();
+    return store.put(this.formatKey(key), value);
   }
 
   public async delete(key: string) {
-    if (!this.kvStore) {
-      throw new Error("kvStore not initalized");
-    }
-    return this.kvStore.delete(this.formatKey(key));
+    const store = await this.ensureReady();
+    return store.delete(this.formatKey(key));
   }
 
   private formatKey(key: string) {
