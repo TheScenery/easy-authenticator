@@ -1,20 +1,6 @@
 {
   app: {
-    signingConfigs: [
-      {
-        name: 'default',
-        type: 'HarmonyOS',
-        material: {
-          certpath: 'C:\\Users\\Root\\.ohos\\config\\default_easy-authenticator_q8rkJWdcdIpmI5QSXdMnwmFuA1UbPjak8uKpWKqw=.cer',
-          keyAlias: 'debugKey',
-          keyPassword: '0000001b07fcd1839ab5cbea0daf29afd3583a48aac98e36074b4d79fbb6f74fd531d3a6a2f8f5f70e5ab9',
-          profile: 'C:\\Users\\Root\\.ohos\\config\\default_easy-authenticator_q8rkJWdcdIpmI5QSXdMnwmFuA1UbPjak8uKpWKqw=.p7b',
-          signAlg: 'SHA256withECDSA',
-          storeFile: 'C:\\Users\\Root\\.ohos\\config\\default_easy-authenticator_q8rkJWdcdIpmI5QSXdMnwmFuA1UbPjak8uKpWKqw=.p12',
-          storePassword: '0000001b07fcd1839ab5cbea0daf29afd3583a48aac98e36074b4d79fbb6f74fd531d3a6a2f8f5f70e5ab9',
-        },
-      },
-    ],
+    signingConfigs: [],
     products: [
       {
         name: 'default',
